@@ -1,7 +1,7 @@
 library(here)
 library(tidyverse)
 
-load(file=here("data", "dma_tables.RData"))
+load(file=here("simulations", "dma_tables.RData"))
 dma_table = mutate(dma_table, model_ftr = factor(model))
 dma_table$lnBF_ma_rel[!is.finite(dma_table$lnBF_ma_rel)] <- -5
 

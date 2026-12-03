@@ -1,93 +1,60 @@
-
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
 # Population
 
-<!-- badges: start -->
-<!-- badges: end -->
+This repository contains the current version of the research **paper** “A population choice experiment for testing axioms of stochastic discrete choice”, by William McCausland, A. A. J. Marley and Clintin Davis-Stober.
 
-This repository contains
-
-- The current version of the research **paper** “A population choice
-  experiment for testing axioms of stochastic discrete choice”, by
-  William McCausland, A. A. J. Marley and Clintin Davis-Stober.
-- Research materials related to the experiment described in the paper.
-- **Additional reports** in PDF form with …
+It also contains supplemenary material for the paper, including
+- Data, documentation and other research materials related to the experiment described in the paper.
+- **Additional reports** in PDF form describing the 32 different choice domains featured in the experiment.
 - **R scripts** (`.R`) and **R Markdown files** (`.Rmd`) used to
-  generate figures and tables in the paper and to build the additional
-  reports. These use routines and data in the R package `RanCh` and
-  simulations run in C but are otherwise self contained.
+  generate figures and tables in the paper and to build the additional reports. These use routines and data in the R package `RanCh` and simulations run in C but are otherwise self contained.
 
 The repository includes the following key components:
 
 ### `paper/`
 
-This folder includes
-
-- The **LaTeX source** files for the paper, `population.tex` and
-  bibliography.bib.
-- A `figures/` sub-folder containing R-generated PDF figures in the
-  paper
-- A `tables/` sub-folder containing the paper’s tables as LaTeX files
-- A `domain_tex/` sub-folder containing descriptions of choice domains
-  used in the experiment. (This material is used not only in the paper
-  but also in the additional reports.)
-- The final compiled **PDF version** of the paper, `population.pdf`
+This folder contains source files for the paper, and graphics files for all figures.
 
 ### `experiment/`
 
-This folder includes
+This folder and its sub-folders contain sample screenshots for each domain, miscellaneous documents related to the experimental design and graphics used in the experiment.
 
-- A `documents/` sub-folder containing documents related to the
-  experiment, including
-  - `Certificate_of_approval.pdf`, a certificate of ethics approval for
-    Tony Marley from the University of Victoria.
-  - `Consent_form.pdf` and `Consent_form.docx`, the text of the consent
-    agreement approved by participants in the experiment
-  - `Recruitment_Compensation_procedures.pdf`, a description of
-    recruitment and compensation procedures used by SSI
-  - `ssi-2017-panel-book.pdf`, SSI’s Global panel book for 2017, the
-    year of the experiment.
-- A `screenshots/` sub-folder containing sample screenshots for each
-  domain, as seen by participants in the experiment
-- A `design/` sub-folder with miscellaneous documents related to the
-  experimental design.
-- A `figures/` sub-folder with graphics used in the experiment,
-  including R code for reproducing some of the figures.
+### `domains/`
+
+This folder contains, for each choice domain, a document describing the domain, a sample screenshot from the domain, a table of count and proportions data from the experiment, and a data visualization device for displaying choice proportions from menus of size two and three.
 
 ### `documents/`
 
-This folder contains
-
-- For each choice domain, a document describing the domain, a sample
-  screenshot from the domain, a table of count and proportions data from
-  the experiment, and a data visualization device for displaying choice
-  proportions from menus of size two and three.
-- A document containing a complete list of comments from the
-  participants in the experiment
+This folder contains ethics approval and participant consent documents, a document describing recruitment and compensation procedures, and a document providing a complete list of comments left by participants in the experiment.
 
 ### `R/`
 
-- `make_figures.R` creates figures `binary_BF.pdf` and `multiple_BF.pdf`
-  using dma_tables.RData simulation summary data in `data/`
-- `population_read.R` creates tables for alpha, lambda and axiom
-  probabilities for the single model
-- `population_robust.R` creates Tables/population_robust.txt (not there)
-- `population_single_model.R` creates
-  Tables/poplulation_single_model.txt
+This folder contains R code necessary to create the figures and tables used in the paper and to generate other documents in this repository.
 
 ### `Rmarkdown/`
 
+This folder contains R markdown code used to create some documents in this repository.
+
 ### `data/`
 
-## Installation
+This folder contains raw data from the experiment.
 
-You can install the development version of Population from
-[GitHub](https://github.com/) with:
+## Downloading and using the project
+
+To use this project locally, either clone the GitHub repository:
+
+git clone https://github.com/mccauslw/Population.git
+
+or download it as a ZIP archive by selecting Code → Download ZIP on the GitHub repository page and extracting its contents.
+
+Open Population.Rproj in RStudio. All paths in the R code are specified relative to the project root using the here package.
+
+Running the code may require the RanCh R package and other R packages or projects. These dependencies must be installed or downloaded separately, as appropriate.
+
+The R package RanCh can be installed as follows.
 
 ``` r
-# install.packages("pak")
-pak::pak("mccauslw/Population")
+install.packages("pak")
+pak::pak("mccauslw/RanCh")
 ```
 
 ### Document with preliminary tables and graphics
@@ -182,4 +149,4 @@ directly at <william.j.mccausland@umontreal.ca>
 
 ------------------------------------------------------------------------
 
-*Last updated: October 27, 2025*
+*Last updated: November 13, 2026*

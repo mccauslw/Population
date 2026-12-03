@@ -12,10 +12,10 @@ The second list is a list of all multi-line responses.
 
 ### Feedback comments from participants, single-line
 
-\input{feedback.txt}
+\input{`r here::here("data", "feedback.txt")`}
 
 \pagebreak
 
 ### Feedback comments from participants, multi-line
 
-\input{feedback2.txt}
+\input{`r here::here("data", "feedback2.txt")`}

@@ -2,6 +2,7 @@ library(tidyverse)
 library(mcmcse)
 library(RanCh)
 library(reshape2)
+library(here)
 
 domain.names <- c('Prior', dimnames(RanCh::MMS_2019_counts)[[1]])
 domain_names_extend <- c('Prior', domain_names)
@@ -68,11 +69,11 @@ Oefficiency <- function(w, x, B = 200)
 # Process prior and posterior information for prior robustness runs
 for (domain in 0:n_domains) {
 	if (domain == 0) {
-		t <- read.table(here('data', 'population_priorsim'))
+		t <- read.table(here('simulations', 'population_priorsim'))
 	}
 	else {
 		# Process posterior information for given domain
-		table_name <- here('data', sprintf('population_postsim_%i', domain))
+		table_name <- here('simulations', sprintf('population_postsim_%i', domain))
 		t <- read.table(table_name)
 	}
 	t[, 'al'] <- t[, 'a0'] + t[,'aA']
@@ -149,4 +150,4 @@ dm_table = as_tibble(melt(dm_array)) %>%
 	pivot_wider(names_from = var_name, values_from = value)
 
 save(dma_array, dma_table, dm_array, dm_table,
-     file = here("data", "dma_tables.RData"))
+     file = here("simulations", "dma_tables.RData"))
